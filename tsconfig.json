@@ -10,7 +10,10 @@
       "node"
     ],
     "allowImportingTsExtensions": true,
-    "erasableSyntaxOnly": true
+    "erasableSyntaxOnly": true,
+    "typeRoots": [
+      "./node_modules/@types"
+    ]
   },
   "include": [
     "db",
