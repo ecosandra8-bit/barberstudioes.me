@@ -17,6 +17,7 @@
     "server",
     "netlify/server",
     "netlify/functions",
-    "drizzle.config.ts"
+    "drizzle.config.ts",
+    "app.ts"
   ]
 }
