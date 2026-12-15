@@ -10,13 +10,17 @@
       "node"
     ],
     "allowImportingTsExtensions": true,
-    "erasableSyntaxOnly": true
+    "erasableSyntaxOnly": true,
+    "typeRoots": [
+      "./node_modules/@types"
+    ]
   },
   "include": [
     "db",
     "server",
     "netlify/server",
     "netlify/functions",
-    "drizzle.config.ts"
+    "drizzle.config.ts",
+    "app.ts"
   ]
 }

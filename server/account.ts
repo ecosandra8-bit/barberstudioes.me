@@ -40,7 +40,12 @@ export async function currentAccount(c: HonoContext): Promise<AccountUser | null
   let user: AccountUser | null = null;
   // Provjera tokena kod Identity servisa ovog sajta (po zahtjevu, bez dijeljenog stanja).
   {
-    const origins = [new URL(c.req.url).origin, process.env.URL].filter((o, i, a): o is string => !!o && a.indexOf(o) === i);
+    // Do not fetch our own protected Vercel preview to validate an application
+    // token: deployment protection is unrelated to the customer's Identity login.
+    const candidates = process.env.VERCEL
+      ? [process.env.NETLIFY_SITE_URL]
+      : [new URL(c.req.url).origin, process.env.URL];
+    const origins = candidates.filter((o, i, a): o is string => !!o && a.indexOf(o) === i);
     for (const origin of origins) {
       try {
         const res = await fetch(`${origin}/.netlify/identity/user`, {

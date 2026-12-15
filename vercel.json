@@ -1,0 +1,76 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "hono",
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/admin",
+      "destination": "/admin/index.html"
+    },
+    {
+      "source": "/admin/",
+      "destination": "/admin/index.html"
+    },
+    {
+      "source": "/zakazi",
+      "destination": "/zakazi/index.html"
+    },
+    {
+      "source": "/zakazi/",
+      "destination": "/zakazi/index.html"
+    },
+    {
+      "source": "/nalog",
+      "destination": "/nalog/index.html"
+    },
+    {
+      "source": "/nalog/",
+      "destination": "/nalog/index.html"
+    },
+    {
+      "source": "/otkazi",
+      "destination": "/otkazi/index.html"
+    },
+    {
+      "source": "/otkazi/",
+      "destination": "/otkazi/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    },
+    {
+      "source": "/admin/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        }
+      ]
+    }
+  ],
+  "crons": [
+    {
+      "path": "/api/cron/maintenance",
+      "schedule": "*/5 * * * *"
+    }
+  ]
+}

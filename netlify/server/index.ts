@@ -2,6 +2,8 @@ import { Hono } from "hono";
 import type { Context as HonoContext } from "hono";
 import { getCookie, setCookie, deleteCookie } from "hono/cookie";
 import { getContext, type Config } from "@netlify/server";
+import { ipAddress, waitUntil } from "@vercel/functions";
+import { DatabaseConfigurationError, isDatabaseConfigured } from "../../db/index.ts";
 import { and, asc, desc, eq, gte, lte, sql, ilike, or, count } from "drizzle-orm";
 import {
   db,
@@ -124,7 +126,8 @@ function isUniqueViolation(e: any): boolean {
   return e?.code === "23505" || e?.cause?.code === "23505";
 }
 
-function clientIp(): string {
+function clientIp(c: HonoContext): string {
+  if (process.env.VERCEL) return ipAddress(c.req.raw) || "unknown";
   try {
     return getContext().ip || "unknown";
   } catch {
@@ -136,7 +139,8 @@ function clientIp(): string {
 function dispatchInBackground(p: Promise<unknown>) {
   const guarded = p.catch((e) => console.error("[obavještenja] pozadinsko slanje nije uspjelo", e));
   try {
-    getContext().waitUntil(guarded);
+    if (process.env.VERCEL) waitUntil(guarded);
+    else getContext().waitUntil(guarded);
   } catch {
     // Van Netlify konteksta promise se i dalje izvršava; neuspjeh hvata zakazana funkcija.
   }
@@ -257,6 +261,9 @@ const app = new Hono().basePath("/api");
 
 app.onError((err, c) => {
   if (err instanceof HttpError) return c.json({ error: err.message, code: err.code }, err.status as any);
+  if (err instanceof DatabaseConfigurationError) {
+    return c.json({ error: "Baza podataka još nije povezana. Obratite se administratoru.", code: "not_configured" }, 503);
+  }
   console.error(err);
   return c.json({ error: "Došlo je do greške na serveru. Pokušajte ponovo." }, 500);
 });
@@ -265,6 +272,16 @@ app.use("*", async (c, next) => {
   await next();
   c.header("Cache-Control", "no-store");
   c.header("X-Content-Type-Options", "nosniff");
+});
+
+// Stop before concurrent queries are created if configuration is absent. The
+// session/logout endpoints remain available so the admin page can explain setup.
+app.use("*", async (c, next) => {
+  const withoutDatabase = ["/api/admin/session", "/api/admin/login", "/api/admin/logout"];
+  if (!isDatabaseConfigured() && !withoutDatabase.includes(c.req.path)) {
+    throw new DatabaseConfigurationError("Database is not configured");
+  }
+  await next();
 });
 
 /* ------------------------------ public ------------------------------ */
@@ -367,7 +384,7 @@ const CANCEL_MAX_FAILS = 10; // neuspješnih pokušaja po IP adresi u 15 minuta
 const phoneKey = (p: string) => p.replace(/\D/g, "").replace(/^0+/, "").slice(-8);
 
 async function findCustomerBooking(c: HonoContext) {
-  const ip = "cancel:" + clientIp();
+  const ip = "cancel:" + clientIp(c);
   const since = new Date(Date.now() - 15 * 60 * 1000);
   const [{ n } = { n: 0 }] = await db
     .select({ n: count() })
@@ -534,7 +551,7 @@ app.get("/admin/session", (c) =>
 
 app.post("/admin/login", async (c) => {
   if (!isConfigured()) fail(503, "Administratorska lozinka još nije podešena.", "not_configured");
-  const ip = clientIp();
+  const ip = clientIp(c);
   const since = new Date(Date.now() - 15 * 60 * 1000);
   const [{ n } = { n: 0 }] = await db
     .select({ n: count() })
