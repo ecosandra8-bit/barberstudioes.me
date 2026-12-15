@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="sr-Latn-ME">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Moj nalog — BARBER STUDIO ES</title>
+  <meta name="description" content="Prijavite se ili napravite nalog u BARBER STUDIO ES i zakazujte termine preko svog naloga." />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#080605" />
+  <link rel="icon" type="image/png" href="/images/favicon.png" />
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/assets/transition.css" />
+  <script>(function(d){try{var s=JSON.parse(sessionStorage.getItem("bse-pt")||"null");sessionStorage.removeItem("bse-pt");if(s&&Date.now()-s.t<6000){d.classList.add("pt-in");sessionStorage.setItem("bse-intro","1");if(s.p&&/^data:image\/[a-z]+;base64,[A-Za-z0-9+\/=]+$/.test(s.p))d.style.setProperty("--pt-poster",'url("'+s.p+'")')}}catch(e){}})(document.documentElement)</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <link rel="stylesheet" href="/assets/booking.css" />
+</head>
+<body>
+  <header class="nav scrolled" id="nav">
+    <div class="wrap nav__in">
+      <a class="brand" href="/" aria-label="BARBER STUDIO ES — početna">
+        <span class="brand__mark" aria-hidden="true"><img src="/images/crown.svg" alt="" width="34" height="24" /><b>ES</b></span>
+        <span class="brand__name">BARBER STUDIO ES<small>GodFather</small></span>
+      </a>
+      <a class="link-btn" href="/">← Početna</a>
+    </div>
+  </header>
+
+  <main class="bk">
+    <div class="wrap cx acc">
+      <div class="panel active" id="pLoading">
+        <div class="skeleton" style="height:56px;max-width:380px"></div>
+        <div class="skeleton" style="height:220px;margin-top:1.2rem"></div>
+      </div>
+
+      <!-- Prijava / registracija -->
+      <div class="panel" id="pAuth">
+        <span class="eyebrow">Moj nalog</span>
+        <h2 style="margin-top:.6rem" id="authTitle">Prijavite <em>se</em></h2>
+        <p class="hint" id="authHint">Termine zakazujete preko svog naloga. Na jednom mjestu vidite sve svoje termine i možete ih otkazati.</p>
+        <div class="acc-tabs" role="tablist">
+          <button type="button" role="tab" class="acc-tab active" data-tab="login" aria-selected="true">Prijava</button>
+          <button type="button" role="tab" class="acc-tab" data-tab="signup" aria-selected="false">Napravi nalog</button>
+        </div>
+        <div class="alert" id="alertAuth" hidden></div>
+        <div class="alert alert--ok" id="okAuth" hidden></div>
+
+        <form class="form" id="loginForm" novalidate>
+          <div class="field full">
+            <label for="lEmail">Email</label>
+            <input class="input" id="lEmail" type="email" autocomplete="email" inputmode="email" required maxlength="120" placeholder="vas@email.com" />
+          </div>
+          <div class="field full">
+            <label for="lPass">Lozinka</label>
+            <input class="input" id="lPass" type="password" autocomplete="current-password" required maxlength="100" />
+          </div>
+          <div class="full acc-row">
+            <button class="btn btn--solid" id="loginBtn" type="submit">Prijavi se <span class="arrow">→</span></button>
+            <button class="link-btn" type="button" id="forgotBtn">Zaboravili ste lozinku?</button>
+          </div>
+        </form>
+
+        <form class="form" id="signupForm" novalidate hidden>
+          <div class="field full">
+            <label for="sName">Ime i prezime</label>
+            <input class="input" id="sName" autocomplete="name" required maxlength="80" placeholder="npr. Marko Petrović" />
+            <span class="err" id="esName"></span>
+          </div>
+          <div class="field full">
+            <label for="sPhone">Broj telefona</label>
+            <input class="input" id="sPhone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="25" placeholder="npr. 067 123 456" />
+            <span class="err" id="esPhone"></span>
+          </div>
+          <div class="field full">
+            <label for="sEmail">Email</label>
+            <input class="input" id="sEmail" type="email" autocomplete="email" inputmode="email" required maxlength="120" placeholder="vas@email.com" />
+            <span class="err" id="esEmail"></span>
+          </div>
+          <div class="field full">
+            <label for="sPass">Lozinka</label>
+            <input class="input" id="sPass" type="password" autocomplete="new-password" required minlength="8" maxlength="100" placeholder="najmanje 8 znakova" />
+            <span class="err" id="esPass"></span>
+          </div>
+          <p class="consent full">Pravljenjem naloga pristajete da vaše ime, email i broj telefona čuvamo isključivo radi zakazivanja termina.</p>
+          <div class="full acc-row">
+            <button class="btn btn--solid" id="signupBtn" type="submit">Napravi nalog <span class="arrow">→</span></button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Zaboravljena lozinka -->
+      <div class="panel" id="pForgot">
+        <span class="eyebrow">Moj nalog</span>
+        <h2 style="margin-top:.6rem">Nova <em>lozinka</em></h2>
+        <p class="hint">Unesite email adresu naloga. Poslaćemo vam link za postavljanje nove lozinke.</p>
+        <div class="alert" id="alertForgot" hidden></div>
+        <div class="alert alert--ok" id="okForgot" hidden></div>
+        <form class="form" id="forgotForm" novalidate>
+          <div class="field full">
+            <label for="fEmail">Email</label>
+            <input class="input" id="fEmail" type="email" autocomplete="email" inputmode="email" required maxlength="120" />
+          </div>
+          <div class="full acc-row">
+            <button class="btn btn--solid" id="forgotSend" type="submit">Pošalji link <span class="arrow">→</span></button>
+            <button class="link-btn" type="button" data-show="pAuth">← Nazad na prijavu</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Postavljanje nove lozinke (link iz emaila) -->
+      <div class="panel" id="pNewPass">
+        <span class="eyebrow">Moj nalog</span>
+        <h2 style="margin-top:.6rem">Postavite novu <em>lozinku</em></h2>
+        <div class="alert" id="alertNewPass" hidden></div>
+        <form class="form" id="newPassForm" novalidate>
+          <div class="field full">
+            <label for="nPass">Nova lozinka</label>
+            <input class="input" id="nPass" type="password" autocomplete="new-password" required minlength="8" maxlength="100" placeholder="najmanje 8 znakova" />
+          </div>
+          <div class="full acc-row">
+            <button class="btn btn--solid" id="newPassBtn" type="submit">Sačuvaj lozinku <span class="arrow">→</span></button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Prijavljena mušterija -->
+      <div class="panel" id="pAccount">
+        <span class="eyebrow">Moj nalog</span>
+        <h2 style="margin-top:.6rem" id="hello">Zdravo</h2>
+        <p class="hint" id="accEmail"></p>
+        <div class="alert alert--ok" id="okAccount" hidden></div>
+        <div class="alert" id="alertAccount" hidden></div>
+        <div class="acc-row" style="margin-bottom:2.4rem">
+          <a class="btn btn--solid" href="/zakazi/">Zakaži termin <span class="arrow">→</span></a>
+        </div>
+
+        <h3 class="acc-h">Moji termini</h3>
+        <div class="acc-list" id="upcoming"><div class="skeleton" style="height:96px"></div></div>
+
+        <details class="acc-more" id="pastWrap" hidden>
+          <summary>Prethodni termini</summary>
+          <div class="acc-list" id="past"></div>
+        </details>
+
+        <h3 class="acc-h">Moji podaci</h3>
+        <form class="form" id="profileForm" novalidate>
+          <div class="field full">
+            <label for="pName">Ime i prezime</label>
+            <input class="input" id="pName" autocomplete="name" required maxlength="80" />
+            <span class="err" id="epName"></span>
+          </div>
+          <div class="field full">
+            <label for="pPhone">Broj telefona</label>
+            <input class="input" id="pPhone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="25" />
+            <span class="err" id="epPhone"></span>
+          </div>
+          <div class="full acc-row">
+            <button class="btn" id="profileBtn" type="submit">Sačuvaj podatke</button>
+            <button class="link-btn" type="button" id="logoutBtn">Odjavi se</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <script src="/assets/common.js"></script>
+  <script src="/assets/account.js"></script>
+  <script src="/assets/nalog.js"></script>
+  <script src="/assets/transition.js" defer></script>
+</body>
+</html>

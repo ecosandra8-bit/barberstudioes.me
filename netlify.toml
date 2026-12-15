@@ -1,0 +1,28 @@
+[build]
+  publish = "public"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/admin/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    X-Frame-Options = "DENY"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+# Shared three.js chunk for the 3D clipper/chair — content-hashed file name, safe to cache forever
+[[headers]]
+  for = "/assets/3d/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

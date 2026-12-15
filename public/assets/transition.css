@@ -1,0 +1,71 @@
+/* Page transitions — the BARBER STUDIO ES 3D chair turns 360° between pages (see transition.js, chair3d.js) */
+:root { --pt-size: min(500px, 86vw, 58vh); --pt-ease: cubic-bezier(0.2, 0.7, 0.1, 1); }
+
+.pt {
+  position: fixed; inset: 0; z-index: 10000;
+  display: grid; place-items: center;
+  background:
+    radial-gradient(ellipse 34% 62% at 50% 0%, rgba(255, 236, 200, 0.09), transparent 72%),
+    radial-gradient(ellipse 46% 40% at 50% 54%, rgba(201, 164, 92, 0.12), transparent 70%),
+    radial-gradient(ellipse at 50% 45%, #21160c 0%, #080605 66%);
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity .38s var(--pt-ease), visibility 0s linear .38s;
+  contain: strict;
+}
+.pt.is-on { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity .38s var(--pt-ease); }
+.pt.is-out { opacity: 0; transition: opacity .55s var(--pt-ease); }
+
+.pt__stage {
+  position: relative; width: var(--pt-size); height: var(--pt-size);
+  transform: scale(.94); transition: transform 1s var(--pt-ease);
+}
+.pt.is-on .pt__stage { transform: scale(1); }
+.pt__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* Fallback when 3D isn't available: the gold logo badge */
+.pt__stage:not(.has-3d)::before {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 38%; aspect-ratio: 1; margin: -19% 0 0 -19%;
+  border-radius: 50%; border: 1px solid rgba(230, 201, 138, .55);
+  background: url(/images/logo-sm.webp) center / 82% no-repeat;
+  box-shadow: 0 0 60px rgba(201, 164, 92, .18);
+}
+.pt.is-spin .pt__stage:not(.has-3d)::before { animation: ptBadge var(--pt-dur, .65s) var(--pt-ease) both; }
+@keyframes ptBadge { from { transform: perspective(600px) rotateY(0); } to { transform: perspective(600px) rotateY(360deg); } }
+
+.pt__brand, html.pt-in::before {
+  position: absolute; left: 0; right: 0; bottom: max(6vh, 28px);
+  text-align: center; font-family: "Cinzel", "Times New Roman", serif; font-size: .78rem;
+  letter-spacing: .42em; text-indent: .42em; line-height: 1.4; color: #e6c98a;
+}
+.pt__brand { display: grid; justify-items: center; gap: .7rem; }
+.pt__brand::before { content: ""; width: 38px; height: 27px; background: url(/images/crown.svg) center / contain no-repeat; filter: drop-shadow(0 4px 14px rgba(208, 162, 78, .35)); }
+.pt__line { position: relative; width: 120px; height: 1px; background: rgba(201, 164, 92, .22); overflow: hidden; }
+.pt__line i { position: absolute; inset: 0; background: linear-gradient(90deg, #8f7038, #f3dfae, #c9a45c); transform: scaleX(0); transform-origin: left; }
+.pt.is-spin .pt__line i { transition: transform var(--pt-dur, 1.1s) cubic-bezier(.65, 0, .35, 1); transform: scaleX(1); }
+.pt__to {
+  font-family: "Cormorant Garamond", "Times New Roman", serif; font-style: italic; font-size: 1.05rem;
+  letter-spacing: .06em; text-indent: 0; color: #a49d90; height: 1.6rem; line-height: 1.6rem;
+}
+
+/* Arrival: the chair from the previous page is still standing there, then the new page is revealed */
+html.pt-in::after {
+  content: ""; position: fixed; inset: 0; z-index: 10000; pointer-events: none;
+  background:
+    var(--pt-poster, none) center / var(--pt-size) var(--pt-size) no-repeat,
+    radial-gradient(ellipse 34% 62% at 50% 0%, rgba(255, 236, 200, 0.09), transparent 72%),
+    radial-gradient(ellipse 46% 40% at 50% 54%, rgba(201, 164, 92, 0.12), transparent 70%),
+    radial-gradient(ellipse at 50% 45%, #21160c 0%, #080605 66%);
+  animation: ptReveal .7s var(--pt-ease) .3s forwards;
+}
+html.pt-in::before {
+  content: "BARBER STUDIO ES"; position: fixed; z-index: 10001; pointer-events: none;
+  padding-bottom: calc(.7rem * 2 + 1px + 1.6rem);
+  animation: ptReveal .45s var(--pt-ease) .2s forwards;
+}
+@keyframes ptReveal { to { opacity: 0; visibility: hidden; transform: scale(1.04); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .pt__stage, .pt.is-on .pt__stage { transform: none; transition: none; }
+  html.pt-in::after, html.pt-in::before { animation-duration: .25s; animation-delay: 0s; }
+  @keyframes ptReveal { to { opacity: 0; visibility: hidden; } }
+}

@@ -1,0 +1,102 @@
+/* Home-page intro — cinematic 3D haircut (see intro.js / intro3d.js) */
+html.no-intro .intro, html:not(.intro-js) .intro { display: none; }
+html.is-loading { overflow: hidden; }
+html.is-loading .rise,
+html.is-loading .hero *,
+html.is-loading .hero *::before,
+html.is-loading .hero *::after { animation-play-state: paused; }
+
+.intro {
+  position: fixed; inset: 0; z-index: 9999; overflow: hidden;
+  background:
+    radial-gradient(ellipse 75% 65% at 50% 40%, rgba(208,162,78,.11) 0%, rgba(208,162,78,0) 60%),
+    radial-gradient(ellipse at 50% 42%, #1d130b 0%, #0a0604 58%, #020101 100%);
+  color: #f6f2ea;
+  transition: opacity .9s cubic-bezier(.2,.7,.1,1), visibility .9s;
+  /* safety net: never keep the page covered if the script can't run */
+  animation: introAutoHide .8s ease 26s forwards;
+}
+.intro.is-done { opacity: 0; visibility: hidden; pointer-events: none; }
+/* vignette + fine grain over the film */
+.intro::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2;
+  background: radial-gradient(ellipse 120% 95% at 50% 45%, transparent 55%, rgba(0,0,0,.72) 100%);
+}
+
+.intro__stage { position: absolute; inset: 0; z-index: 1; }
+.intro__canvas {
+  position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+  opacity: 0; transition: opacity 1.1s ease;
+}
+.intro.is-live .intro__canvas { opacity: 1; }
+
+/* poster while the 3D scene loads (and the short version when 3D isn't available) */
+.intro__poster {
+  position: absolute; inset: 0; z-index: 3; display: grid; place-items: center; align-content: center; gap: 1.5rem;
+  transition: opacity .8s ease, transform 1.2s cubic-bezier(.2,.7,.1,1);
+}
+.intro.is-live .intro__poster { opacity: 0; transform: scale(1.06); pointer-events: none; }
+.intro__poster img {
+  width: min(46vw, 210px); height: auto; border-radius: 50%;
+  filter: drop-shadow(0 0 28px rgba(201,164,92,.28));
+  animation: introBreath 2.4s ease-in-out infinite;
+}
+.intro__load { width: 150px; height: 1px; background: rgba(201,164,92,.18); overflow: hidden; }
+.intro__load::after {
+  content: ""; display: block; width: 40%; height: 100%;
+  background: linear-gradient(90deg, transparent, #e6c98a, transparent);
+  animation: introBar 1.2s ease-in-out infinite;
+}
+.intro.is-fallback .intro__load { opacity: 0; transition: opacity .3s; }
+.intro.is-fallback .intro__poster img { animation: introLogo 1.7s cubic-bezier(.2,.7,.1,1) forwards; }
+
+/* small brand mark, like a commercial */
+.intro__brand {
+  position: absolute; z-index: 3; left: max(22px, env(safe-area-inset-left)); top: max(20px, env(safe-area-inset-top));
+  font-family: "Cinzel", "Times New Roman", serif; font-size: .7rem; letter-spacing: .42em; color: #c9a45c;
+  opacity: 0; transition: opacity 1s ease .4s;
+}
+.intro.is-live .intro__brand { opacity: .85; }
+
+.intro__caption {
+  position: absolute; z-index: 3; left: 0; right: 0; bottom: max(9vh, 74px); text-align: center; pointer-events: none;
+  font-family: "Cinzel", "Times New Roman", serif; font-size: clamp(.68rem, 1.6vw, .86rem); letter-spacing: .5em; padding-left: .5em;
+  color: #e6c98a; opacity: 0; transform: translateY(14px);
+  transition: opacity 1s ease, transform 1.2s cubic-bezier(.2,.7,.1,1);
+  text-shadow: 0 0 18px rgba(201,164,92,.35);
+}
+.intro.is-caption .intro__caption { opacity: 1; transform: none; }
+
+.intro__skip {
+  position: absolute; z-index: 4;
+  right: max(20px, env(safe-area-inset-right)); bottom: max(22px, calc(env(safe-area-inset-bottom) + 14px));
+  display: inline-flex; align-items: center; gap: .6em;
+  padding: .85em 1.35em .85em 1.55em; border: 1px solid rgba(201,164,92,.55); border-radius: 999px;
+  background: rgba(10,9,7,.45); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  color: #e6c98a; font: 500 .7rem/1 "Jost", system-ui, sans-serif; letter-spacing: .32em; text-transform: uppercase;
+  cursor: pointer; transition: background .25s, color .25s, border-color .25s, transform .25s;
+  animation: introFadeIn .6s ease .5s both;
+}
+.intro__skip svg { width: 12px; height: 12px; }
+.intro__skip:hover, .intro__skip:focus-visible { background: #c9a45c; color: #0d0c0a; border-color: #c9a45c; outline: none; }
+.intro__skip:active { transform: scale(.97); }
+
+.intro__progress { position: absolute; z-index: 4; left: 0; right: 0; bottom: 0; height: 2px; background: rgba(201,164,92,.12); }
+.intro__progress i {
+  display: block; height: 100%; transform-origin: 0 50%; transform: scaleX(0);
+  background: linear-gradient(90deg, #8f7038, #f3dfae 60%, #c9a45c);
+}
+
+@keyframes introBreath { 0%,100% { opacity: .78; transform: scale(.985); } 50% { opacity: 1; transform: scale(1); } }
+@keyframes introBar { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+@keyframes introLogo { from { opacity: .6; transform: scale(.9); filter: drop-shadow(0 0 0 rgba(201,164,92,0)); } to { opacity: 1; transform: scale(1.04); filter: drop-shadow(0 0 40px rgba(201,164,92,.5)); } }
+@keyframes introFadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes introAutoHide { to { opacity: 0; visibility: hidden; pointer-events: none; } }
+
+@media (max-width: 600px) {
+  .intro__brand { font-size: .6rem; letter-spacing: .34em; }
+  .intro__skip { padding: .8em 1.15em .8em 1.35em; font-size: .64rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro__poster img, .intro__load::after { animation: none !important; }
+}
