@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 140" width="80" height="140">
+  <defs>
+    <radialGradient id="p" cx=".45" cy=".35" r=".75">
+      <stop offset="0" stop-color="#ff4a4f"/>
+      <stop offset=".45" stop-color="#c3141f"/>
+      <stop offset="1" stop-color="#4e0207"/>
+    </radialGradient>
+    <linearGradient id="p2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e2232d"/>
+      <stop offset="1" stop-color="#6a040b"/>
+    </linearGradient>
+    <linearGradient id="l" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3f5a26"/>
+      <stop offset="1" stop-color="#16240c"/>
+    </linearGradient>
+  </defs>
+  <!-- stem & leaves -->
+  <path d="M40 60 C39 80 43 100 40 138" fill="none" stroke="#24361a" stroke-width="3" stroke-linecap="round"/>
+  <path d="M41 92 C30 82 16 82 8 90 C18 98 31 99 41 92 Z" fill="url(#l)"/>
+  <path d="M41 92 C30 89 18 89 10 90" fill="none" stroke="#5d7d3a" stroke-width=".8" opacity=".7"/>
+  <path d="M41 112 C50 101 64 100 72 106 C63 116 50 118 41 112 Z" fill="url(#l)"/>
+  <path d="M41 112 C51 108 62 106 70 106" fill="none" stroke="#5d7d3a" stroke-width=".8" opacity=".7"/>
+  <path d="M35 64 L40 58 L45 64 L40 68 Z" fill="#2c4119"/>
+  <!-- bloom: back petals -->
+  <path d="M14 30 C10 14 26 4 40 12 C54 4 70 14 66 30 C58 24 22 24 14 30 Z" fill="url(#p2)"/>
+  <ellipse cx="40" cy="33" rx="25" ry="12" fill="#6e050d"/>
+  <path d="M16 30 C20 20 30 20 36 26 C30 34 22 36 16 30 Z" fill="#9a0c16"/>
+  <path d="M64 30 C60 20 50 20 44 26 C50 34 58 36 64 30 Z" fill="#8a0a14"/>
+  <!-- outer cup -->
+  <path d="M12 28 C10 48 24 64 40 64 C56 64 70 48 68 28 C60 40 50 44 40 44 C30 44 20 40 12 28 Z" fill="url(#p)"/>
+  <path d="M18 34 C22 52 32 60 40 60" fill="none" stroke="#ff8a8a" stroke-opacity=".35" stroke-width="1.2"/>
+  <!-- inner petals & swirl -->
+  <path d="M22 26 C24 14 38 10 44 18 C52 14 60 22 58 30 C50 38 30 38 22 26 Z" fill="#b0101b"/>
+  <path d="M30 26 C32 18 44 17 47 24 C49 30 41 34 35 31" fill="none" stroke="#5a0309" stroke-width="2" stroke-linecap="round"/>
+  <path d="M36 25 C38 21 43 22 43 26" fill="none" stroke="#5a0309" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M22 26 C26 34 34 38 44 37" fill="none" stroke="#ff6a6e" stroke-opacity=".45" stroke-width="1"/>
+</svg>

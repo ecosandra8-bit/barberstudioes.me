@@ -1,0 +1,48 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 20261205115623,
+      "tag": "20261205115623_create_barber_tables",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 20261205115625,
+      "tag": "20261205115625_seed_default_services_settings",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 20261205131027,
+      "tag": "20261205131027_create_booking_notifications",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 20261205180602,
+      "tag": "20261205180602_add_customer_accounts",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 20261208105900,
+      "tag": "20261208105900_ensure_customer_accounts",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 20261210095153,
+      "tag": "20261210095153_set_instagram_handle",
+      "breakpoints": true
+    }
+  ]
+}
